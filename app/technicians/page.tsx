@@ -8,6 +8,7 @@ import TechnicianCard from "@/components/TechnicianCard";
 import { categories } from "@/lib/data";
 import { getTechnicians } from "@/lib/store";
 import Tr from "@/components/Tr";
+import Reveal from "@/components/Reveal";
 
 export const metadata: Metadata = {
   title: "Technicians | TechLinks",
@@ -69,7 +70,7 @@ async function Listing({ searchParams }: { searchParams: SearchParams }) {
           <div className="absolute -right-20 -top-20 h-72 w-72 rounded-full bg-gold/20 blur-3xl" />
           <div className="absolute -bottom-24 -left-16 h-72 w-72 rounded-full bg-brand-light/30 blur-3xl" />
         </div>
-        <div className="mx-auto max-w-7xl px-5 py-12 text-center sm:px-8 sm:py-16">
+        <Reveal className="mx-auto max-w-7xl px-5 py-12 text-center sm:px-8 sm:py-16">
           <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-1.5 text-xs font-bold uppercase tracking-[0.2em] text-gold-light ring-1 ring-white/15">
             <span className="h-2 w-2 rounded-full bg-gold" /> <Tr en="Technicians" si="ශිල්පීන්" />
           </span>
@@ -83,7 +84,7 @@ async function Listing({ searchParams }: { searchParams: SearchParams }) {
             <Autocomplete key={`city-${city}`} name="city" defaultValue={city} placeholder="City" placeholderSi="නගරය" options={cityOptions} icon="pin" className="border-slate-200 sm:w-52 sm:border-l" />
             <button className="rounded-xl bg-gold px-7 py-3 font-bold text-brand-dark transition hover:bg-gold-light"><Tr en="Search" si="සොයන්න" /></button>
           </div>
-        </div>
+        </Reveal>
       </section>
 
       <div className="bg-slate-50">
@@ -121,8 +122,10 @@ async function Listing({ searchParams }: { searchParams: SearchParams }) {
 
             {results.length ? (
               <div className="mt-6 grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
-                {results.map((t) => (
-                  <TechnicianCard key={t.id} t={t} />
+                {results.map((t, i) => (
+                  <Reveal key={t.id} delay={(i % 3) * 100}>
+                    <TechnicianCard t={t} />
+                  </Reveal>
                 ))}
               </div>
             ) : (

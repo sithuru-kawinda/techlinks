@@ -4,6 +4,7 @@ import Link from "next/link";
 import Icon from "@/components/Icon";
 import { categories, stats, steps } from "@/lib/data";
 import Tr from "@/components/Tr";
+import Reveal from "@/components/Reveal";
 
 export const metadata: Metadata = {
   title: "About Us | TechLinks",
@@ -30,7 +31,7 @@ export default function AboutPage() {
           <div className="absolute -right-20 -top-20 h-72 w-72 rounded-full bg-gold/20 blur-3xl" />
           <div className="absolute -bottom-24 -left-16 h-72 w-72 rounded-full bg-brand-light/30 blur-3xl" />
         </div>
-        <div className="mx-auto max-w-7xl px-5 py-16 text-center sm:px-8 sm:py-24">
+        <Reveal className="mx-auto max-w-7xl px-5 py-16 text-center sm:px-8 sm:py-24">
           <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-1.5 text-xs font-bold uppercase tracking-[0.2em] text-gold-light ring-1 ring-white/15">
             <span className="h-2 w-2 rounded-full bg-gold" /> <Tr en="About Us" si="අප ගැන" />
           </span>
@@ -48,25 +49,25 @@ export default function AboutPage() {
               <Tr en="Contact Us" si="අපව සම්බන්ධ කරගන්න" />
             </Link>
           </div>
-        </div>
+        </Reveal>
       </section>
 
       {/* Stats */}
       <section className="relative z-10 -mt-10 px-5 sm:px-8">
-        <dl className="mx-auto grid max-w-4xl grid-cols-1 divide-y divide-slate-100 rounded-3xl border border-slate-200 bg-white p-2 shadow-xl shadow-brand/10 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+        <Reveal className="mx-auto max-w-4xl"><dl className="grid grid-cols-1 divide-y divide-slate-100 rounded-3xl border border-slate-200 bg-white p-2 shadow-xl shadow-brand/10 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
           {stats.map((s) => (
             <div key={s.label} className="px-6 py-6 text-center">
               <dd className="text-4xl font-extrabold text-brand">{s.value}</dd>
               <dt className="mt-1 text-sm font-semibold text-slate-600"><Tr en={s.label} si={s.labelSi} /></dt>
             </div>
           ))}
-        </dl>
+        </dl></Reveal>
       </section>
 
       {/* Story */}
       <section className="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:py-24">
         <div>
-          <div>
+          <Reveal>
             <p className="text-sm font-bold uppercase tracking-[0.2em] text-gold-dark"><Tr en="Who we are" si="අපි කවුද" /></p>
             <h2 className="mt-3 text-4xl font-extrabold tracking-tight text-brand-dark sm:text-5xl"><Tr en="Good Technicians Should Be Easy To Find" si="හොඳ ශිල්පීන් සොයාගැනීම පහසු විය යුතුයි" /></h2>
             <div className="mt-5 space-y-4 leading-relaxed text-slate-600">
@@ -78,24 +79,24 @@ export default function AboutPage() {
               </p>
               <p><Tr en="TechLinks is a Digital Grow Global platform." si="TechLinks යනු Digital Grow Global වේදිකාවකි." /></p>
             </div>
-          </div>
+          </Reveal>
 
           <div className="mt-10 grid gap-6 sm:grid-cols-2">
-            <div className="rounded-3xl bg-gradient-to-br from-brand to-brand-dark p-8 text-white shadow-lg transition duration-300 hover:-translate-y-1 hover:shadow-xl sm:p-10">
+            <Reveal><div className="h-full rounded-3xl bg-gradient-to-br from-brand to-brand-dark p-8 text-white shadow-lg transition duration-300 hover:-translate-y-1 hover:shadow-xl sm:p-10">
               <span className="grid h-14 w-14 place-items-center rounded-2xl bg-white/10 text-gold-light">
                 <Icon name="bolt" className="h-7 w-7" />
               </span>
               <h3 className="mt-6 text-3xl font-extrabold sm:text-4xl"><Tr en="Our Mission" si="අපේ මෙහෙවර" /></h3>
               <p className="mt-3 text-base leading-relaxed text-blue-100/90 sm:text-lg"><Tr en="To make hiring a trusted technician fast, transparent and stress-free for everyone." si="විශ්වාසවන්ත ශිල්පියෙකු කුලියට ගැනීම සැමට වේගවත්, විනිවිදභාවයෙන් යුත් සහ ආතතිය රහිත කිරීම." /></p>
-            </div>
+            </div></Reveal>
 
-            <div className="rounded-3xl border-2 border-gold/40 bg-amber-50/60 p-8 shadow-lg transition duration-300 hover:-translate-y-1 hover:border-gold hover:shadow-xl sm:p-10">
+            <Reveal delay={120}><div className="h-full rounded-3xl border-2 border-gold/40 bg-amber-50/60 p-8 shadow-lg transition duration-300 hover:-translate-y-1 hover:border-gold hover:shadow-xl sm:p-10">
               <span className="grid h-14 w-14 place-items-center rounded-2xl bg-gold text-brand-dark">
                 <Icon name="star" className="h-7 w-7" />
               </span>
               <h3 className="mt-6 text-3xl font-extrabold text-brand-dark sm:text-4xl"><Tr en="Our Vision" si="අපේ දැක්ම" /></h3>
               <p className="mt-3 text-base leading-relaxed text-slate-600 sm:text-lg"><Tr en="A place where every skilled, qualified technician is found, trusted and fairly rewarded for their work." si="සෑම දක්ෂ, සුදුසුකම් ලත් ශිල්පියෙකුම සොයාගන්නා, විශ්වාස කරන සහ ඔවුන්ගේ වැඩට සාධාරණ ප්‍රතිලාභ ලබන ස්ථානයක්." /></p>
-            </div>
+            </div></Reveal>
           </div>
         </div>
       </section>
@@ -105,7 +106,7 @@ export default function AboutPage() {
         <div className="pointer-events-none absolute -left-24 top-10 -z-10 h-72 w-72 rounded-full bg-gold/10 blur-3xl" />
         <div className="pointer-events-none absolute -right-24 bottom-0 -z-10 h-80 w-80 rounded-full bg-brand-light/10 blur-3xl" />
         <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:py-24">
-          <div className="mx-auto max-w-2xl text-center">
+          <Reveal className="mx-auto max-w-2xl text-center">
             <p className="text-sm font-bold uppercase tracking-[0.2em] text-gold-dark"><Tr en="What we stand for" si="අප නියෝජනය කරන දේ" /></p>
             <h2 className="mt-3 text-4xl font-extrabold tracking-tight text-brand-dark sm:text-5xl"><Tr en="Built On Trust" si="විශ්වාසය මත ගොඩනැගුණු" /></h2>
             <div className="mx-auto mt-5 flex items-center justify-center gap-1.5">
@@ -114,13 +115,13 @@ export default function AboutPage() {
               <span className="h-1 w-1.5 rounded-full bg-gold/30" />
             </div>
             <p className="mt-5 text-lg text-slate-600"><Tr en="Four promises that guide how we connect customers and technicians." si="පාරිභෝගිකයන් සහ ශිල්පීන් සම්බන්ධ කරන ආකාරය මෙහෙයවන පොරොන්දු හතරක්." /></p>
-          </div>
+          </Reveal>
 
           <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {values.map((v, i) => (
+              <Reveal key={v.title} delay={i * 100}>
               <div
-                key={v.title}
-                className="relative flex flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white p-7 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-gold hover:shadow-lg"
+                className="relative flex h-full flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white p-7 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-gold hover:shadow-lg"
               >
                 {/* top accent bar */}
                 <span aria-hidden="true" className="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-gold via-gold-light to-gold" />
@@ -135,6 +136,7 @@ export default function AboutPage() {
                 <h3 className="mt-6 text-xl font-extrabold text-brand-dark"><Tr en={v.title} si={v.titleSi} /></h3>
                 <p className="mt-3 leading-relaxed text-slate-600"><Tr en={v.body} si={v.bodySi} /></p>
               </div>
+              </Reveal>
             ))}
           </div>
         </div>
@@ -142,35 +144,38 @@ export default function AboutPage() {
 
       {/* How it works */}
       <section className="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:py-24">
-        <div className="mx-auto max-w-2xl text-center">
+        <Reveal className="mx-auto max-w-2xl text-center">
           <p className="text-sm font-bold uppercase tracking-[0.2em] text-gold-dark"><Tr en="How it works" si="ක්‍රියා කරන ආකාරය" /></p>
           <h2 className="mt-3 text-4xl font-extrabold tracking-tight text-brand-dark sm:text-5xl"><Tr en="From Search To Solved In Four Steps" si="සෙවීමේ සිට විසඳුම දක්වා පියවර හතරකින්" /></h2>
-        </div>
-        <ol className="relative mt-16 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
+        </Reveal>
+        <div className="relative mt-16 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
           <div aria-hidden className="absolute left-[12.5%] right-[12.5%] top-0 hidden h-px border-t-2 border-dashed border-gold/50 lg:block" />
           {steps.map((s, i) => (
-            <li key={s.title} className="group relative rounded-2xl border border-slate-200 bg-white px-6 pb-8 pt-10 text-center shadow-sm transition duration-300 hover:-translate-y-1 hover:border-gold hover:shadow-lg">
+            <Reveal key={s.title} delay={i * 120}>
+            <div className="group relative h-full rounded-2xl border border-slate-200 bg-white px-6 pb-8 pt-10 text-center shadow-sm transition duration-300 hover:-translate-y-1 hover:border-gold hover:shadow-lg">
               <span className="absolute left-1/2 top-0 grid h-12 w-12 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-gradient-to-br from-gold-light to-gold text-lg font-extrabold text-brand-dark shadow-md shadow-gold/30 ring-4 ring-white">{i + 1}</span>
               <span className="mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-brand/5 text-brand transition group-hover:bg-brand group-hover:text-gold-light">
                 <Icon name={stepIcons[i]} className="h-7 w-7" />
               </span>
               <h3 className="mt-5 text-lg font-extrabold text-brand-dark"><Tr en={s.title} si={s.titleSi} /></h3>
               <p className="mt-2 text-sm leading-relaxed text-slate-600"><Tr en={s.body} si={s.bodySi} /></p>
-            </li>
+            </div>
+            </Reveal>
           ))}
-        </ol>
+        </div>
       </section>
 
       {/* Services */}
       <section className="bg-gradient-to-b from-brand-dark to-[#041238]">
         <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:py-20">
-          <div className="mx-auto max-w-2xl text-center">
+          <Reveal className="mx-auto max-w-2xl text-center">
             <p className="text-sm font-bold uppercase tracking-[0.2em] text-gold-light"><Tr en="What we cover" si="අප ආවරණය කරන දේ" /></p>
             <h2 className="mt-3 text-4xl font-extrabold tracking-tight text-white sm:text-5xl"><Tr en="Trades You Can Rely On" si="ඔබට විශ්වාස කළ හැකි වෘත්තීන්" /></h2>
-          </div>
+          </Reveal>
           <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {categories.map((c) => (
-              <Link key={c.slug} href={`/technicians?category=${c.slug}`} className="group flex items-center gap-4 rounded-2xl bg-white/5 p-5 ring-1 ring-white/10 transition hover:bg-white/10 hover:ring-gold/60">
+            {categories.map((c, i) => (
+              <Reveal key={c.slug} delay={(i % 3) * 100}>
+              <Link href={`/technicians?category=${c.slug}`} className="group flex h-full items-center gap-4 rounded-2xl bg-white/5 p-5 ring-1 ring-white/10 transition hover:bg-white/10 hover:ring-gold/60">
                 <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-gold/15 text-gold-light transition group-hover:bg-gold group-hover:text-brand-dark">
                   <Icon name={c.icon} className="h-6 w-6" />
                 </span>
@@ -179,6 +184,7 @@ export default function AboutPage() {
                   <span className="block text-sm text-blue-100/70"><Tr en={c.blurb} si={c.blurbSi} /></span>
                 </span>
               </Link>
+              </Reveal>
             ))}
           </div>
         </div>
@@ -186,7 +192,7 @@ export default function AboutPage() {
 
       {/* CTA */}
       <section className="px-5 py-16 sm:px-8 lg:py-24">
-        <div className="mx-auto max-w-4xl rounded-3xl bg-gradient-to-br from-brand to-brand-dark px-6 py-12 text-center shadow-2xl shadow-brand/20 sm:px-12">
+        <Reveal className="mx-auto max-w-4xl"><div className="rounded-3xl bg-gradient-to-br from-brand to-brand-dark px-6 py-12 text-center shadow-2xl shadow-brand/20 sm:px-12">
           <h2 className="text-3xl font-extrabold text-white sm:text-4xl"><Tr en="Ready To Get Started?" si="ආරම්භ කිරීමට සූදානම්ද?" /></h2>
           <p className="mx-auto mt-3 max-w-xl text-blue-100/90"><Tr en="Find a technician for your next job, or talk to us about listing your services." si="ඔබේ ඊළඟ වැඩය සඳහා ශිල්පියෙකු සොයන්න, නැතහොත් ඔබේ සේවා ලැයිස්තුගත කිරීම ගැන අප සමඟ කතා කරන්න." /></p>
           <div className="mt-7 flex flex-col items-center justify-center gap-3 sm:flex-row">
@@ -197,7 +203,7 @@ export default function AboutPage() {
               <Tr en="Join as a Technician" si="ශිල්පියෙකු ලෙස සම්බන්ධ වන්න" />
             </Link>
           </div>
-        </div>
+        </div></Reveal>
       </section>
     </>
   );

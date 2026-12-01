@@ -6,6 +6,7 @@ import { categories, stats, steps } from "@/lib/data";
 import { getTechnicians } from "@/lib/store";
 import Tr from "@/components/Tr";
 import TInput from "@/components/TInput";
+import Reveal from "@/components/Reveal";
 
 const stepIcons = ["search", "star", "phone", "check"] as const;
 
@@ -66,7 +67,7 @@ export default async function Home() {
       <section className="relative overflow-hidden bg-gradient-to-b from-slate-50 to-blue-50/60 py-20">
         <div className="pointer-events-none absolute -right-24 top-0 h-72 w-72 rounded-full bg-gold/15 blur-3xl" />
         <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
-          <div className="mx-auto max-w-2xl text-center">
+          <Reveal className="mx-auto max-w-2xl text-center">
             <span className="inline-flex items-center gap-2 rounded-full bg-brand/10 px-4 py-1.5 text-xs font-bold uppercase tracking-[0.2em] text-brand">
               <span className="h-2 w-2 rounded-full bg-gold" /> <Tr en="Categories" si="ප්‍රවර්ග" />
             </span>
@@ -81,14 +82,14 @@ export default async function Home() {
             <p className="mt-5 text-lg text-slate-600">
               <Tr en="Pick a service and see verified, rated professionals ready to help." si="සේවාවක් තෝරා උදව් කිරීමට සූදානම් සත්‍යාපිත, ශ්‍රේණිගත වෘත්තිකයන් බලන්න." />
             </p>
-          </div>
+          </Reveal>
 
           <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {categories.map((c) => (
+            {categories.map((c, i) => (
+              <Reveal key={c.slug} delay={(i % 3) * 100}>
               <Link
-                key={c.slug}
                 href={`/technicians?category=${c.slug}`}
-                className="group relative flex items-start gap-5 overflow-hidden rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-gold hover:shadow-xl hover:shadow-blue-900/10"
+                className="group relative flex h-full items-start gap-5 overflow-hidden rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-gold hover:shadow-xl hover:shadow-blue-900/10"
               >
                 <span className="absolute inset-x-0 top-0 h-1 origin-left scale-x-0 bg-gradient-to-r from-gold to-gold-light transition-transform duration-300 group-hover:scale-x-100" />
                 <span className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-brand-light to-brand text-white shadow-md shadow-brand/30 transition duration-300 group-hover:from-gold-light group-hover:to-gold group-hover:text-brand-dark group-hover:shadow-gold/40">
@@ -103,6 +104,7 @@ export default async function Home() {
                   </div>
                 </div>
               </Link>
+              </Reveal>
             ))}
           </div>
 
@@ -127,7 +129,7 @@ export default async function Home() {
           />
         </div>
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
-          <div className="mx-auto max-w-2xl text-center">
+          <Reveal className="mx-auto max-w-2xl text-center">
             <span className="inline-flex items-center gap-2 rounded-full bg-brand/10 px-4 py-1.5 text-xs font-bold uppercase tracking-[0.2em] text-brand">
               <span className="h-2 w-2 rounded-full bg-gold" /> <Tr en="Featured" si="විශේෂිත" />
             </span>
@@ -142,11 +144,13 @@ export default async function Home() {
             <p className="mt-5 text-lg text-slate-600">
               <Tr en="Hand-picked professionals with outstanding reviews and a proven track record." si="විශිෂ්ට සමාලෝචන සහ ඔප්පු වූ කාර්ය සාධනයක් සහිත, ප්‍රවේශමෙන් තෝරාගත් වෘත්තිකයන්." />
             </p>
-          </div>
+          </Reveal>
 
           <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {featuredTechnicians.map((t) => (
-              <TechnicianCard key={t.id} t={t} />
+            {featuredTechnicians.map((t, i) => (
+              <Reveal key={t.id} delay={(i % 4) * 100}>
+                <TechnicianCard t={t} />
+              </Reveal>
             ))}
           </div>
 
@@ -163,7 +167,7 @@ export default async function Home() {
         <div className="pointer-events-none absolute -left-24 top-10 -z-10 h-72 w-72 rounded-full bg-brand-light/25 blur-3xl" />
         <div className="pointer-events-none absolute -right-24 bottom-0 -z-10 h-72 w-72 rounded-full bg-gold/15 blur-3xl" />
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
-          <div className="mx-auto max-w-2xl text-center">
+          <Reveal className="mx-auto max-w-2xl text-center">
             <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-1.5 text-xs font-bold uppercase tracking-[0.2em] text-gold-light ring-1 ring-white/15">
               <span className="h-2 w-2 rounded-full bg-gold" /> <Tr en="How it works" si="ක්‍රියා කරන ආකාරය" />
             </span>
@@ -176,13 +180,14 @@ export default async function Home() {
               <span className="h-1 w-1.5 rounded-full bg-gold/30" />
             </div>
             <p className="mt-5 text-lg text-blue-100/80"><Tr en="From first search to finished job, it takes minutes to get started." si="පළමු සෙවීමේ සිට වැඩය අවසන් වන තුරු, ආරම්භ කිරීමට ගතවන්නේ විනාඩි කිහිපයකි." /></p>
-          </div>
+          </Reveal>
 
-          <ol className="relative mt-16 grid gap-x-6 gap-y-14 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="relative mt-16 grid gap-x-6 gap-y-14 sm:grid-cols-2 lg:grid-cols-4">
             {/* connector line between the step badges (desktop) */}
             <div className="pointer-events-none absolute left-[12.5%] right-[12.5%] top-7 hidden border-t-2 border-dashed border-gold/40 lg:block" aria-hidden="true" />
             {steps.map((s, i) => (
-              <li key={s.title} className="relative rounded-2xl border border-white/10 bg-white/5 px-6 pb-8 pt-12 text-center backdrop-blur transition duration-300 hover:-translate-y-1 hover:border-gold/60 hover:bg-white/10">
+              <Reveal key={s.title} delay={i * 120} className="relative">
+              <div className="relative h-full rounded-2xl border border-white/10 bg-white/5 px-6 pb-8 pt-12 text-center backdrop-blur transition duration-300 hover:-translate-y-1 hover:border-gold/60 hover:bg-white/10">
                 <span className="absolute left-1/2 top-0 grid h-14 w-14 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-gradient-to-br from-gold-light to-gold text-xl font-extrabold text-brand-dark shadow-lg shadow-gold/30 ring-4 ring-brand-dark">
                   {i + 1}
                 </span>
@@ -191,15 +196,16 @@ export default async function Home() {
                 </span>
                 <h3 className="mt-5 text-xl font-bold text-white"><Tr en={s.title} si={s.titleSi} /></h3>
                 <p className="mt-2 text-sm leading-relaxed text-blue-100/80"><Tr en={s.body} si={s.bodySi} /></p>
-              </li>
+              </div>
+              </Reveal>
             ))}
-          </ol>
+          </div>
         </div>
       </section>
 
       {/* CTA */}
       <section className="bg-gradient-to-b from-white to-blue-50/60 px-5 py-20 sm:px-8 sm:py-24">
-        <div className="relative isolate mx-auto max-w-6xl overflow-hidden rounded-[2rem] bg-gradient-to-br from-brand-dark to-[#061a4a] px-6 py-12 shadow-2xl shadow-blue-900/30 sm:px-12 sm:py-16">
+        <Reveal className="mx-auto max-w-6xl"><div className="relative isolate overflow-hidden rounded-[2rem] bg-gradient-to-br from-brand-dark to-[#061a4a] px-6 py-12 shadow-2xl shadow-blue-900/30 sm:px-12 sm:py-16">
           <div className="pointer-events-none absolute -right-20 -top-20 -z-10 h-72 w-72 rounded-full bg-gold/25 blur-3xl" />
           <div className="pointer-events-none absolute -bottom-24 -left-16 -z-10 h-72 w-72 rounded-full bg-brand-light/40 blur-3xl" />
           <div className="pointer-events-none absolute right-10 top-10 -z-10 h-40 w-40 rounded-full border border-white/10" />
@@ -242,6 +248,7 @@ export default async function Home() {
             </ul>
           </div>
         </div>
+        </Reveal>
       </section>
     </>
   );
