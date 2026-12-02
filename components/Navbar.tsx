@@ -22,18 +22,19 @@ export default function Navbar() {
   const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
 
   return (
-    <header className="sticky top-0 z-50 border-b border-slate-200 bg-white/90 backdrop-blur-xl">
-      <nav className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-2 px-4 sm:h-20 sm:px-8">
+    <header className="sticky top-0 z-50 border-b border-slate-200/80 bg-white/90 shadow-sm shadow-blue-900/5 backdrop-blur-xl">
+      <nav className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-2 px-4 sm:h-[4.5rem] sm:px-8">
         <Logo className="h-9 min-[400px]:h-11 sm:h-14" />
 
-        <ul className="hidden items-center gap-1 lg:flex">
+        <ul className="hidden items-center gap-2 lg:flex">
           {links.map((l) => (
             <li key={l.href}>
               <Link
                 href={l.href}
                 aria-current={isActive(l.href) ? "page" : undefined}
-                className={`rounded-lg px-4 py-2 text-sm font-bold transition hover:bg-blue-50 hover:text-brand ${isActive(l.href) ? "bg-blue-50 text-brand" : "text-slate-700"}`}
+                className={`group relative block rounded-lg px-4 py-2 text-sm font-bold transition hover:text-brand ${isActive(l.href) ? "text-brand" : "text-slate-700"}`}
               >
+                <span aria-hidden="true" className={`absolute inset-x-4 -bottom-0.5 h-0.5 origin-left rounded-full bg-gold transition-transform duration-300 ${isActive(l.href) ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"}`} />
                 {t(l.label)}
               </Link>
             </li>
@@ -41,8 +42,8 @@ export default function Navbar() {
         </ul>
 
         <div className="hidden items-center gap-3 lg:flex">
-          <Link href="/technicians" className="rounded-full bg-gold px-5 py-2.5 text-sm font-semibold text-brand-dark shadow-sm transition hover:bg-gold-light">
-            {t("nav.find")}
+          <Link href="/technicians" className="group inline-flex items-center gap-2 rounded-full bg-gold px-5 py-2.5 text-sm font-bold text-brand-dark shadow-md shadow-gold/30 transition hover:-translate-y-0.5 hover:bg-gold-light hover:shadow-lg">
+            {t("nav.find")} <span aria-hidden="true" className="transition-transform group-hover:translate-x-1">→</span>
           </Link>
           <LanguageSwitcher />
         </div>
@@ -71,7 +72,7 @@ export default function Navbar() {
               href={l.href}
               onClick={() => setOpen(false)}
               aria-current={isActive(l.href) ? "page" : undefined}
-              className={`block rounded-lg px-3 py-3 font-bold hover:bg-blue-50 hover:text-brand ${isActive(l.href) ? "bg-blue-50 text-brand" : "text-slate-700"}`}
+              className={`block rounded-lg px-4 py-3 font-bold hover:bg-blue-50 hover:text-brand ${isActive(l.href) ? "border-l-4 border-gold bg-blue-50 text-brand" : "border-l-4 border-transparent text-slate-700"}`}
             >
               {t(l.label)}
             </Link>

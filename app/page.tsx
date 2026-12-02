@@ -7,6 +7,7 @@ import { getTechnicians } from "@/lib/store";
 import Tr from "@/components/Tr";
 import TInput from "@/components/TInput";
 import Reveal from "@/components/Reveal";
+import Reviews from "@/components/Reviews";
 
 const stepIcons = ["search", "star", "phone", "check"] as const;
 
@@ -84,25 +85,27 @@ export default async function Home() {
             </p>
           </Reveal>
 
-          <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-12 grid auto-rows-fr gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {categories.map((c, i) => (
-              <Reveal key={c.slug} delay={(i % 3) * 100}>
+              <Reveal key={c.slug} delay={(i % 3) * 100} className="h-full">
               <Link
                 href={`/technicians?category=${c.slug}`}
-                className="group relative flex h-full items-start gap-5 overflow-hidden rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-gold hover:shadow-xl hover:shadow-blue-900/10"
+                className="group relative flex h-full min-h-56 flex-col overflow-hidden rounded-2xl bg-white p-6 shadow-[0_10px_30px_-8px_rgba(10,37,100,0.25)] ring-1 ring-slate-900/5 transition duration-300 hover:-translate-y-2 hover:shadow-[0_24px_50px_-12px_rgba(10,37,100,0.4)]"
               >
                 <span className="absolute inset-x-0 top-0 h-1 origin-left scale-x-0 bg-gradient-to-r from-gold to-gold-light transition-transform duration-300 group-hover:scale-x-100" />
-                <span className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-brand-light to-brand text-white shadow-md shadow-brand/30 transition duration-300 group-hover:from-gold-light group-hover:to-gold group-hover:text-brand-dark group-hover:shadow-gold/40">
-                  <Icon name={c.icon} className="h-7 w-7" />
-                </span>
-                <div className="min-w-0 flex-1">
-                  <h3 className="text-lg font-bold text-brand-dark"><Tr en={c.name} si={c.nameSi} /></h3>
-                  <p className="mt-1 text-sm text-slate-600"><Tr en={c.blurb} si={c.blurbSi} /></p>
-                  <div className="mt-4 flex items-center justify-between">
-                    <span className="rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-brand">{c.count} <Tr en="pros" si="ශිල්පීන්" /></span>
-                    <span className="grid h-8 w-8 place-items-center rounded-full bg-slate-100 text-brand transition duration-300 group-hover:translate-x-1 group-hover:bg-brand group-hover:text-white" aria-hidden="true">→</span>
-                  </div>
+                <span className="pointer-events-none absolute -right-8 -top-8 h-28 w-28 rounded-full bg-brand/5 transition duration-300 group-hover:scale-150 group-hover:bg-gold/15" aria-hidden="true" />
+                <div className="relative flex items-start justify-between">
+                  <span className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-brand-light to-brand text-white shadow-md shadow-brand/30 transition duration-300 group-hover:from-gold-light group-hover:to-gold group-hover:text-brand-dark group-hover:shadow-gold/40">
+                    <Icon name={c.icon} className="h-7 w-7" />
+                  </span>
+                  <span className="rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-brand">{c.count} <Tr en="pros" si="ශිල්පීන්" /></span>
                 </div>
+                <h3 className="relative mt-5 text-xl font-bold text-brand-dark"><Tr en={c.name} si={c.nameSi} /></h3>
+                <p className="relative mt-2 flex-1 text-sm leading-relaxed text-slate-600"><Tr en={c.blurb} si={c.blurbSi} /></p>
+                <span className="relative mt-5 inline-flex items-center gap-2 border-t border-slate-100 pt-4 text-sm font-bold text-brand transition-colors group-hover:text-brand-dark">
+                  <Tr en="Browse technicians" si="ශිල්පීන් බලන්න" />
+                  <span className="transition-transform duration-300 group-hover:translate-x-1.5" aria-hidden="true">→</span>
+                </span>
               </Link>
               </Reveal>
             ))}
@@ -202,6 +205,8 @@ export default async function Home() {
           </div>
         </div>
       </section>
+
+      <Reviews />
 
       {/* CTA */}
       <section className="bg-gradient-to-b from-white to-blue-50/60 px-5 py-20 sm:px-8 sm:py-24">

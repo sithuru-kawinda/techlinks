@@ -93,7 +93,7 @@ async function Listing({ searchParams }: { searchParams: SearchParams }) {
           <aside key={JSON.stringify(sp)} className="h-fit rounded-2xl border border-slate-200 bg-white p-6 shadow-sm lg:sticky lg:top-24">
             <AutoSubmit action="/technicians">
             <h2 className="text-sm font-bold uppercase tracking-[0.15em] text-brand"><Tr en="Categories" si="ප්‍රවර්ග" /></h2>
-            <ul className="mt-4 space-y-1">
+            <ul className="mt-4 grid grid-cols-2 gap-1 lg:block lg:space-y-1">
               {categories.map((c) => (
                 <li key={c.slug}>
                   <label className="flex cursor-pointer items-center gap-3 rounded-lg px-2 py-2 transition hover:bg-blue-50">
