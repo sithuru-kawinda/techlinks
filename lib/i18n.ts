@@ -18,6 +18,13 @@ export const en = {
     "Questions, partnerships or want to list your services? Send us an enquiry and we will get back to you.",
   "footer.contactUs": "Contact Us",
   "footer.rights": "© 2026 TechLinks. All rights reserved.",
+  "footer.ctaTitle": "Need a trusted technician today?",
+  "footer.ctaText": "Browse verified professionals across Sri Lanka and get the job done.",
+  "footer.whatsapp": "Chat on WhatsApp",
+  "footer.location": "Serving all of Sri Lanka",
+  "footer.hours": "Open daily, 8am to 8pm",
+  "footer.by": "A Digital Grow Global platform",
+  "footer.top": "Back to top",
 } as const;
 
 export type Key = keyof typeof en;
@@ -40,6 +47,13 @@ export const si: Record<Key, string> = {
     "ප්‍රශ්න, හවුල්කාරිත්ව හෝ ඔබේ සේවා ලැයිස්තුගත කිරීමට අවශ්‍යද? අපට විමසුමක් එවන්න, අපි ඔබව සම්බන්ධ කරගන්නෙමු.",
   "footer.contactUs": "අපව සම්බන්ධ කරගන්න",
   "footer.rights": "© 2026 TechLinks. සියලුම හිමිකම් ඇවිරිණි.",
+  "footer.ctaTitle": "අදම විශ්වාසවන්ත ශිල්පියෙකු අවශ්‍යද?",
+  "footer.ctaText": "ශ්‍රී ලංකාව පුරා සත්‍යාපිත ශිල්පීන් සොයා වැඩේ ඉවර කරගන්න.",
+  "footer.whatsapp": "WhatsApp හරහා කතා කරන්න",
+  "footer.location": "මුළු ශ්‍රී ලංකාවටම සේවය",
+  "footer.hours": "සෑම දිනකම පෙ.ව. 8 සිට රාත්‍රී 8 දක්වා",
+  "footer.by": "Digital Grow Global වේදිකාවක්",
+  "footer.top": "ඉහළට",
 };
 
 export const dictionaries: Record<Lang, Record<Key, string>> = { en, si };
