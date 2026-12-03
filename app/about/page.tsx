@@ -77,7 +77,6 @@ export default function AboutPage() {
               <p>
                 <Tr en="We connect homes and businesses with verified professionals across electrical, plumbing, cooling, solar, security and appliance repair. Connect, hire, get it done." si="විදුලි, ජල නළ, සිසිලන, සූර්ය බලශක්ති, ආරක්ෂණ සහ ගෘහ උපකරණ අලුත්වැඩියා යන ක්ෂේත්‍රවල සත්‍යාපිත වෘත්තිකයන් සමඟ අපි නිවාස සහ ව්‍යාපාර සම්බන්ධ කරමු. සම්බන්ධ වන්න, කුලියට ගන්න, වැඩේ ඉවර කරගන්න." />
               </p>
-              <p><Tr en="TechLinks is a Digital Grow Global platform." si="TechLinks යනු Digital Grow Global වේදිකාවකි." /></p>
             </div>
           </Reveal>
 

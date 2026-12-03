@@ -23,7 +23,6 @@ export const en = {
   "footer.whatsapp": "Chat on WhatsApp",
   "footer.location": "Serving all of Sri Lanka",
   "footer.hours": "Open daily, 8am to 8pm",
-  "footer.by": "A Digital Grow Global platform",
   "footer.top": "Back to top",
 } as const;
 
@@ -52,7 +51,6 @@ export const si: Record<Key, string> = {
   "footer.whatsapp": "WhatsApp හරහා කතා කරන්න",
   "footer.location": "මුළු ශ්‍රී ලංකාවටම සේවය",
   "footer.hours": "සෑම දිනකම පෙ.ව. 8 සිට රාත්‍රී 8 දක්වා",
-  "footer.by": "Digital Grow Global වේදිකාවක්",
   "footer.top": "ඉහළට",
 };
 

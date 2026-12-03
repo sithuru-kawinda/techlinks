@@ -13,7 +13,7 @@ const inter = Inter({
 export const metadata: Metadata = {
   title: "TechLinks | Find Trusted Technicians",
   description:
-    "Find verified electricians, plumbers, AC and solar technicians near you. A Digital Grow Global platform.",
+    "Find verified electricians, plumbers, AC and solar technicians near you.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
