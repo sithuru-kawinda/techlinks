@@ -16,7 +16,7 @@ export default function WhatsAppButton() {
       aria-label={p("Chat with us on WhatsApp", "WhatsApp හරහා අප හා කතා කරන්න")}
       className="group fixed bottom-5 right-4 z-40 flex items-center sm:bottom-6 sm:right-6"
     >
-      <span className="pointer-events-none mr-3 hidden whitespace-nowrap rounded-full bg-white px-4 py-2 text-sm font-bold text-slate-800 opacity-0 shadow-lg transition group-hover:opacity-100 group-focus-visible:opacity-100 md:block">
+      <span className="pointer-events-none absolute bottom-full right-0 mb-3 hidden whitespace-nowrap rounded-full bg-white px-4 py-2 text-sm font-bold text-slate-800 opacity-0 shadow-lg transition group-hover:opacity-100 group-focus-visible:opacity-100 md:block">
         {p("Chat on WhatsApp", "WhatsApp හරහා කතා කරන්න")}
       </span>
       <span className="relative grid h-14 w-14 place-items-center rounded-full bg-[#25D366] text-white shadow-xl shadow-black/25 transition group-hover:scale-110 group-hover:bg-[#1ebe5b]">
