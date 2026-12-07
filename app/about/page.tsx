@@ -5,11 +5,13 @@ import Icon from "@/components/Icon";
 import { categories, stats, steps } from "@/lib/data";
 import Tr from "@/components/Tr";
 import Reveal from "@/components/Reveal";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "About Us | TechLinks",
-  description: "TechLinks connects homes and businesses with verified electricians, plumbers, AC and solar specialists. Learn who we are and how we work.",
-};
+export const metadata: Metadata = pageMetadata(
+  "/about",
+  "About Us | TechLinks",
+  "TechLinks connects homes and businesses with verified electricians, plumbers, AC and solar specialists. Learn who we are and how we work.",
+);
 
 const stepIcons = ["search", "star", "phone", "check"] as const;
 

@@ -9,11 +9,13 @@ import { categories } from "@/lib/data";
 import { getTechnicians } from "@/lib/store";
 import Tr from "@/components/Tr";
 import Reveal from "@/components/Reveal";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Technicians | TechLinks",
-  description: "Search and filter verified electricians, plumbers, AC, solar and security technicians.",
-};
+export const metadata: Metadata = pageMetadata(
+  "/technicians",
+  "Find Technicians in Sri Lanka | TechLinks",
+  "Search and filter verified electricians, plumbers, AC, solar and security technicians across Sri Lanka.",
+);
 
 type SearchParams = Promise<Record<string, string | string[] | undefined>>;
 

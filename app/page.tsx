@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import Icon from "@/components/Icon";
@@ -8,6 +9,13 @@ import Tr from "@/components/Tr";
 import TInput from "@/components/TInput";
 import Reveal from "@/components/Reveal";
 import Reviews from "@/components/Reviews";
+import { pageMetadata } from "@/lib/seo";
+
+export const metadata: Metadata = pageMetadata(
+  "/",
+  "TechLinks | Find Trusted Technicians in Sri Lanka",
+  "Find verified electricians, plumbers, AC and solar technicians near you in Sri Lanka.",
+);
 
 const stepIcons = ["search", "star", "phone", "check"] as const;
 

@@ -6,11 +6,13 @@ import Icon from "@/components/Icon";
 import { contactEmail, contactPhone } from "@/lib/data";
 import Tr from "@/components/Tr";
 import Reveal from "@/components/Reveal";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Contact Us | TechLinks",
-  description: "Questions, partnerships or want to list your services? Get in touch with the TechLinks team.",
-};
+export const metadata: Metadata = pageMetadata(
+  "/contact",
+  "Contact Us | TechLinks",
+  "Questions, partnerships or want to list your services? Get in touch with the TechLinks team.",
+);
 
 const whatsapp = `https://wa.me/${contactPhone.href.replace("tel:+", "")}`;
 
