@@ -7,6 +7,9 @@ import Logo from "./Logo";
 import LanguageSwitcher from "./LanguageSwitcher";
 import { useLang } from "./useLang";
 import type { Key } from "@/lib/i18n";
+import { contactPhone } from "@/lib/data";
+
+const registerHref = `https://wa.me/${contactPhone.href.replace("tel:+", "")}?text=${encodeURIComponent("Hi TechLinks, I would like to register as a technician.")}`;
 
 const links: { href: string; label: Key }[] = [
   { href: "/", label: "nav.home" },
@@ -42,6 +45,9 @@ export default function Navbar() {
         </ul>
 
         <div className="hidden items-center gap-3 lg:flex">
+          <a href={registerHref} target="_blank" rel="noopener noreferrer" className="inline-flex items-center rounded-full border-2 border-brand px-5 py-2 text-sm font-bold text-brand transition hover:-translate-y-0.5 hover:bg-brand hover:text-white">
+            {t("nav.register")}
+          </a>
           <Link href="/technicians" className="group inline-flex items-center gap-2 rounded-full bg-gold px-5 py-2.5 text-sm font-bold text-brand-dark shadow-md shadow-gold/30 transition hover:-translate-y-0.5 hover:bg-gold-light hover:shadow-lg">
             {t("nav.find")} <span aria-hidden="true" className="transition-transform group-hover:translate-x-1">→</span>
           </Link>
@@ -80,6 +86,9 @@ export default function Navbar() {
           <Link href="/technicians" onClick={() => setOpen(false)} className="mt-3 block rounded-full bg-gold px-5 py-3 text-center font-bold text-brand-dark shadow-sm transition hover:bg-gold-light">
             {t("nav.find")}
           </Link>
+          <a href={registerHref} target="_blank" rel="noopener noreferrer" onClick={() => setOpen(false)} className="mt-3 block rounded-full border-2 border-brand px-5 py-2.5 text-center font-bold text-brand transition hover:bg-brand hover:text-white">
+            {t("nav.register")}
+          </a>
         </div>
       )}
     </header>

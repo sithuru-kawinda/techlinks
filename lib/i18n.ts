@@ -7,6 +7,7 @@ export const en = {
   "nav.contact": "Contact",
   "nav.admin": "Admin",
   "nav.find": "Find a Technician",
+  "nav.register": "Register as a Technician",
   "nav.menu": "Toggle menu",
   "footer.blurb":
     "TechLinks connects homes and businesses with verified electricians, plumbers, AC and solar specialists. Connect, hire, get it done.",
@@ -35,6 +36,7 @@ export const si: Record<Key, string> = {
   "nav.contact": "සම්බන්ධ වන්න",
   "nav.admin": "පරිපාලක",
   "nav.find": "ශිල්පියෙකු සොයන්න",
+  "nav.register": "ශිල්පියෙකු ලෙස ලියාපදිංචි වන්න",
   "nav.menu": "මෙනුව",
   "footer.blurb":
     "TechLinks මඟින් නිවාස සහ ව්‍යාපාර සත්‍යාපිත විදුලි කාර්මිකයන්, ජල නළ කාර්මිකයන්, AC සහ සූර්ය බලශක්ති විශේෂඥයන් සමඟ සම්බන්ධ කරයි. සම්බන්ධ වන්න, කුලියට ගන්න, වැඩේ ඉවර කරගන්න.",
