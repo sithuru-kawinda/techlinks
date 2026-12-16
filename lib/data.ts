@@ -1,4 +1,5 @@
 export const contactPhone = { display: "+94 77 115 1972", href: "tel:+94771151972" };
+export const contactWhatsapp = { display: "+94 77 775 1783", number: "94777751783" };
 export const contactEmail = { display: "contact@techlinks.lk", href: "mailto:contact@techlinks.lk" };
 
 export const categories = [

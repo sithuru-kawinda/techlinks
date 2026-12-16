@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import ContactForm from "@/components/ContactForm";
 import Icon from "@/components/Icon";
-import { contactEmail, contactPhone } from "@/lib/data";
+import { contactEmail, contactPhone, contactWhatsapp } from "@/lib/data";
 import Tr from "@/components/Tr";
 import Reveal from "@/components/Reveal";
 import { pageMetadata } from "@/lib/seo";
@@ -14,7 +14,7 @@ export const metadata: Metadata = pageMetadata(
   "Questions, partnerships or want to list your services? Get in touch with the TechLinks team.",
 );
 
-const whatsapp = `https://wa.me/${contactPhone.href.replace("tel:+", "")}`;
+const whatsapp = `https://wa.me/${contactWhatsapp.number}`;
 
 const channels = [
   { icon: "phone", title: "Call us", titleSi: "අපට අමතන්න", body: "Speak to our team directly.", bodySi: "අපගේ කණ්ඩායම සමඟ කෙලින්ම කතා කරන්න.", label: contactPhone.display, labelSi: contactPhone.display, href: contactPhone.href },

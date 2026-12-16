@@ -7,9 +7,9 @@ import Logo from "./Logo";
 import LanguageSwitcher from "./LanguageSwitcher";
 import { useLang } from "./useLang";
 import type { Key } from "@/lib/i18n";
-import { contactPhone } from "@/lib/data";
+import { contactWhatsapp } from "@/lib/data";
 
-const registerHref = `https://wa.me/${contactPhone.href.replace("tel:+", "")}?text=${encodeURIComponent("Hi TechLinks, I would like to register as a technician.")}`;
+const registerHref = `https://wa.me/${contactWhatsapp.number}?text=${encodeURIComponent("Hi TechLinks, I would like to register as a technician.")}`;
 
 const links: { href: string; label: Key }[] = [
   { href: "/", label: "nav.home" },

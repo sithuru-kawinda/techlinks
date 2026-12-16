@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { categories, contactEmail, contactPhone } from "@/lib/data";
+import { categories, contactEmail, contactPhone, contactWhatsapp } from "@/lib/data";
 import Icon from "./Icon";
 import Logo from "./Logo";
 import T from "./T";
@@ -13,7 +13,7 @@ const company: { href: string; label: Key }[] = [
   { href: "/contact", label: "nav.contact" },
 ];
 
-const whatsapp = `https://wa.me/${contactPhone.href.replace("tel:+", "")}`;
+const whatsapp = `https://wa.me/${contactWhatsapp.number}`;
 
 const colHeading = "text-sm font-bold uppercase tracking-[0.15em] text-gold-light";
 const colLink = "text-sm text-blue-100/80 transition hover:text-white";

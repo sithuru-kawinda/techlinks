@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { categories, contactPhone, type Technician } from "@/lib/data";
+import { categories, contactPhone, contactWhatsapp, type Technician } from "@/lib/data";
 import { useRating } from "@/lib/ratings";
 import Icon from "./Icon";
 import { useLang } from "./useLang";
@@ -18,7 +18,7 @@ export default function TechnicianCard({ t }: { t: Technician }) {
   const category = categories.find((c) => c.slug === t.category);
   const message = encodeURIComponent(`Hi TechLinks, I would like to book ${t.name} (${t.trade}, ${t.city}).`);
   const digits = t.phone?.replace(/\D/g, "");
-  const whatsapp = `https://wa.me/${digits || contactPhone.href.replace("tel:+", "")}?text=${message}`;
+  const whatsapp = `https://wa.me/${digits || contactWhatsapp.number}?text=${message}`;
   const callHref = t.phone ? `tel:${t.phone.replace(/[^\d+]/g, "")}` : contactPhone.href;
 
   useEffect(() => {

@@ -1,9 +1,9 @@
 "use client";
 
-import { contactPhone } from "@/lib/data";
+import { contactWhatsapp } from "@/lib/data";
 import { useLang } from "./useLang";
 
-const href = `https://wa.me/${contactPhone.href.replace("tel:+", "")}?text=${encodeURIComponent("Hi TechLinks, I need help finding a technician.")}`;
+const href = `https://wa.me/${contactWhatsapp.number}?text=${encodeURIComponent("Hi TechLinks, I need help finding a technician.")}`;
 
 // Floating chat button, fixed to the bottom-right corner on every page.
 export default function WhatsAppButton() {
